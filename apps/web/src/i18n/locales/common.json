@@ -1,0 +1,34 @@
+{
+    "Home": {
+        "title": "Organize your work <span>seamlessly</span>",
+        "subtitle":"A simple, beautiful way to manage tasks and projects with your team",
+        "getStarted": "Get Started for free",
+        "contentTitle": "Simple yet powerful features",
+        "card1Title": "Flexible boards",
+        "card1Content": "Organize tasks into customizable boards and columns to fit your workflow",
+        "card2Title": "Check sh*t done",
+        "card2Content": "Keep track of your progress and iterate through your tasks flowlessly",
+        "card3Title": "Team collaboration",
+        "card3Content": "Invite team members to boards and collaborate on projects together"
+    },
+    "Auth": {
+        "signUpTitle":"Create an account",
+        "signUpSubtitle":"Start organizing your projects today",
+        "buttonSignIn":"Create my account",
+        "haveAccount":"Already have an account ? ",
+        "signIn": "Sign in",
+        "signUp":"Sign up",
+        "signInTitle":"Welcome back",
+        "signInSubtitle":"Sign in to continue to your boards",
+        "buttonSignUp":"Enter to my account",
+        "noAccount":"No account yet ? ",
+        "logout": "Logout"
+    },
+    "Footer" : {
+        "rights": "© 2025 AdaBoards"
+    },
+    "Navbar" : {
+        "logo":"AdaBoards"
+    }
+
+}
