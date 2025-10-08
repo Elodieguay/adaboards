@@ -2,12 +2,17 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 import ada from "@/assets/logo/ada.svg";
 import { Link } from "react-router-dom";
+import { useLogout, useMe } from "@/hooks/auth/query";
 
 const Navbar = (authToken) => {
   const { t } = useTranslation("common");
-  const handleRemoveAuthToken = () => {
-    console.log("remove token");
-  };
+  const {data, isError} = useMe()
+  const isAuthenticated = !!data && !isError
+  const {mutate: logoutMutate} = useLogout()
+
+  const logout = ()=>{
+    logoutMutate()
+  }
   return (
     <div className="w-full flex justify-between items-center">
       <Link to="/">
@@ -17,15 +22,14 @@ const Navbar = (authToken) => {
         </div>
       </Link>
       <div>
-        {/* mettre !authToken qd implementation*/}
-        {authToken ? (
+        {!isAuthenticated ? (
           <Link to="/signIn">
             <Button className="font-bold text-xl">{t("Auth.signIn")}</Button>
           </Link>
         ) : (
           <Link to="/">
             <Button
-              onClick={handleRemoveAuthToken}
+              onClick={logout}
               className="font-bold text-xl"
             >
               {t("Auth.logout")}

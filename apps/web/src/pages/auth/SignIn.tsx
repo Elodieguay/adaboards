@@ -9,20 +9,6 @@ import { Link } from "react-router-dom";
 
 const SignIn = () => {
   const { t } = useTranslation("common", { keyPrefix: "Auth" });
-  // const form =useForm()
-
-  const onSubmit = () => {
-    console.log("submit");
-  };
-
-  const formSignIn = useForm<FormSchemaTypeSignIn>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-    mode: "onChange",
-  });
 
   return (
     <div className="flex flex-col w-1/3 mx-auto gap-8">
@@ -32,7 +18,7 @@ const SignIn = () => {
         </h1>
         <p className="text-lg lg:text-2xl text-light">{t("signUpSubtitle")}</p>
       </div>
-      <SignInForm form={formSignIn} onSubmit={onSubmit} />
+      <SignInForm />
       <p className="text-muted text-[0.9rem] md:text-xl text-center">
         {t("noAccount")}
         <span className="text-light">

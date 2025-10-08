@@ -8,7 +8,9 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { UseFormReturn } from "react-hook-form";
+import { useSignIn } from "@/hooks/auth/query";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 
@@ -27,16 +29,23 @@ export const formSchema = z.object({
     }),
 });
 
-export type SignInFormProps = {
-  onSubmit: (data: FormSchemaTypeSignIn) => void;
-  form: UseFormReturn<FormSchemaTypeSignIn>;
-};
-const SignInForm = ({ onSubmit, form }: SignInFormProps) => {
-  const { t } = useTranslation("common", { keyPrefix: "Auth" });
 
-  const onSubmitForm = (values: FormSchemaTypeSignIn): void => {
+const SignInForm = () => {
+  const { t } = useTranslation("common", { keyPrefix: "Auth" });
+  const { mutateAsync: payload } = useSignIn();
+  
+  const form = useForm<FormSchemaTypeSignIn>({
+      resolver: zodResolver(formSchema),
+      defaultValues: {
+        email: "",
+        password: "",
+      },
+      mode: "onChange",
+    });
+  
+    const onSubmitForm = (values: FormSchemaTypeSignIn): void => {
     console.log(values);
-    onSubmit({
+    payload({
       email: values.email,
       password: values.password,
     });
