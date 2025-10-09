@@ -24,6 +24,24 @@
         "noAccount":"No account yet ? ",
         "logout": "Logout"
     },
+<<<<<<< Updated upstream
+=======
+    "Board":{
+        "title": "Hello, <span>{{fullname}}</span> !",
+        "addButton": "Add board",
+        "invite": "invite",
+        "return": "Dataviz"
+
+    },
+    "BoardCard":{
+        "edited": "Edited "
+    },
+    "BoardCardId" :{
+        "todo":"To Do",
+        "doing":"Doing",
+        "done":"Done"
+    },
+>>>>>>> Stashed changes
     "Footer" : {
         "rights": "© 2025 AdaBoards"
     },

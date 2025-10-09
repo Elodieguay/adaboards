@@ -1,3 +1,4 @@
+import DatavizCard from "@/components/board/BoardCard";
 import HeroCard from "@/components/home/HeroCard";
 import { Button } from "@/components/ui/button";
 import { Trans, useTranslation } from "react-i18next";

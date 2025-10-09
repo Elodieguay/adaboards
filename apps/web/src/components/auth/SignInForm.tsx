@@ -33,10 +33,26 @@ export type SignInFormProps = {
 };
 const SignInForm = ({ onSubmit, form }: SignInFormProps) => {
   const { t } = useTranslation("common", { keyPrefix: "Auth" });
+<<<<<<< Updated upstream
 
   const onSubmitForm = (values: FormSchemaTypeSignIn): void => {
     console.log(values);
     onSubmit({
+=======
+  const { mutateAsync: payload } = useSignIn();
+  
+  const form = useForm<FormSchemaTypeSignIn>({
+      resolver: zodResolver(formSchema),
+      defaultValues: {
+        email: "",
+        password: "",
+      },
+      mode: "onChange",
+    });
+  
+    const onSubmitForm = (values: FormSchemaTypeSignIn): void => {
+    payload({
+>>>>>>> Stashed changes
       email: values.email,
       password: values.password,
     });

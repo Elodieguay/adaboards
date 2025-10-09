@@ -37,9 +37,14 @@ const SignUpForm = ({onSubmit, form}: SignUpFormProps) => {
   
   const { t } = useTranslation("common", { keyPrefix: "Auth" });
 
+<<<<<<< Updated upstream
   const onSubmitForm = (values: FormSchemaTypeSignUp):void => {
     console.log(values);
     onSubmit({
+=======
+  const onSubmitForm = (values: FormSchemaTypeSignUp): void => {
+    payload({
+>>>>>>> Stashed changes
       fullname: values.fullname,
       email: values.email,
       password: values.password
