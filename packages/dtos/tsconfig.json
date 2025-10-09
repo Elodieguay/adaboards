@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "composite": true,          // nécessaire pour project references
+    "declaration": true,
+    "tsBuildInfoFile": "./node_modules/.cache/tsbuildinfo/dtos.tsbuildinfo"
+  },
+    "include": ["src/**/*"],
+    "exclude": ["dist", "node_modules"]
+}

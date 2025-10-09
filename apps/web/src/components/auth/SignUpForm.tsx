@@ -8,23 +8,27 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { UseFormReturn } from "react-hook-form";
+import { useForm, UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-
-export const passwordValidation = new RegExp(
-    /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/
-);
+import { passwordValidation } from "./SignInForm";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useSignUp } from "@/hooks/auth/query";
 
 export type FormSchemaTypeSignUp = z.infer<typeof formSchema>;
 
 export const formSchema = z.object({
-  fullname: z.string().min(2, { message: "Fullname must be at least 2 characters." }),
+  fullname: z
+    .string()
+    .min(2, { message: "Fullname must be at least 2 characters." }),
   email: z.email({ message: "Please enter a valid email address." }),
   password: z
     .string()
     .min(8, { message: "Password must be at least 8 characters." })
-    .regex(passwordValidation,{ message: "Password must contain at least one uppercase letter, one lowercase letter, one number and one special character." }),
+    .regex(passwordValidation, {
+      message:
+        "Password must contain at least one uppercase letter, one lowercase letter, one number and one special character.",
+    }),
 });
 
 export type SignUpFormProps = {
@@ -32,24 +36,35 @@ export type SignUpFormProps = {
   form: UseFormReturn<FormSchemaTypeSignUp>;
 };
 
-
-const SignUpForm = ({onSubmit, form}: SignUpFormProps) => {
-  
+const SignUpForm = () => {
   const { t } = useTranslation("common", { keyPrefix: "Auth" });
+  const { mutateAsync: payload } = useSignUp();
 
-  const onSubmitForm = (values: FormSchemaTypeSignUp):void => {
+  const form = useForm<FormSchemaTypeSignUp>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      fullname: "",
+      email: "",
+      password: "",
+    },
+    mode: "onChange",
+  });
+
+  const onSubmitForm = (values: FormSchemaTypeSignUp): void => {
     console.log(values);
-    onSubmit({
+    payload({
       fullname: values.fullname,
       email: values.email,
-      password: values.password
-    })
-
+      password: values.password,
+    });
   };
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmitForm)} className="space-y-8 w-full">
+      <form
+        onSubmit={form.handleSubmit(onSubmitForm)}
+        className="space-y-8 w-full"
+      >
         <FormField
           control={form.control}
           name="fullname"

@@ -24,6 +24,13 @@
         "noAccount":"No account yet ? ",
         "logout": "Logout"
     },
+    "Board":{
+        "title": "Hello, <span>{{fullname}}</span> !",
+        "addButton": "Add board",
+        "invite": "invite",
+        "return": "Dataviz"
+
+    },
     "Footer" : {
         "rights": "© 2025 AdaBoards"
     },

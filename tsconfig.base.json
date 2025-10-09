@@ -15,7 +15,12 @@
     "noImplicitAny": false,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
-    "composite": true
+    "composite": true,
+    "baseUrl": ".",
+    "paths": {
+      "@trello/dtos": ["packages/dtos/src/index.ts"],
+      "@trello/dtos/*": ["packages/dtos/src/*"]
+    }
     
   }
 }

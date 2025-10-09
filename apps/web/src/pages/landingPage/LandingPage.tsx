@@ -1,6 +1,7 @@
 import HeroCard from "@/components/home/HeroCard";
 import { Button } from "@/components/ui/button";
 import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 const LandingPage = () => {
   const { t } = useTranslation("common", {
@@ -18,8 +19,11 @@ const LandingPage = () => {
               }}
             />
           </h1>
+
           <p className="text-xl md:text-2xl text-light">{t("subtitle")}</p>
-          <Button className="p-6 text-2xl ">{t("getStarted")}</Button>
+          <Link to="/signIn">
+            <Button className="p-6 text-2xl ">{t("getStarted")}</Button>
+          </Link>
         </header>
         <div className="flex flex-col gap-8">
           <h2 className="text-4xl md:text-5xl font-normal text-light text-center">
