@@ -7,3 +7,6 @@ export interface BoardSummary {
     createdAt: string;
     ownerId: string;
 }
+export declare class UpdateBoardDto {
+    title?: string;
+}

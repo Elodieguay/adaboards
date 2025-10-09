@@ -1,7 +1,13 @@
-export class CreateBoardDto { title!: string; }
+export class CreateBoardDto {
+  title!: string;
+}
 export interface BoardSummary {
   id: string;
   title: string;
-  createdAt: string;       
+  createdAt: string;
   ownerId: string;
+}
+
+export class UpdateBoardDto {
+  title?: string;
 }

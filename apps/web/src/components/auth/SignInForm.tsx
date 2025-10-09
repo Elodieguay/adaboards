@@ -29,6 +29,10 @@ export const formSchema = z.object({
     }),
 });
 
+export type SignInFormProps = {
+  onSubmit: (data: FormSchemaTypeSignIn) => void;
+  form: UseFormReturn<FormSchemaTypeSignIn>;
+};
 
 const SignInForm = () => {
   const { t } = useTranslation("common", { keyPrefix: "Auth" });
@@ -44,7 +48,6 @@ const SignInForm = () => {
     });
   
     const onSubmitForm = (values: FormSchemaTypeSignIn): void => {
-    console.log(values);
     payload({
       email: values.email,
       password: values.password,

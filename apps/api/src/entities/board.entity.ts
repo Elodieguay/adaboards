@@ -1,4 +1,3 @@
-// src/entities/board.entity.ts
 import { Entity, PrimaryKey, Property, ManyToOne } from '@mikro-orm/core';
 import { randomUUID } from 'crypto';
 import { User } from './user.entity';

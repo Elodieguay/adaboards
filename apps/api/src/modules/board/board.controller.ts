@@ -1,8 +1,18 @@
-import { Controller, Get, Post, Body, Req, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Req,
+  UseGuards,
+  Patch,
+  Delete,
+  Param,
+} from '@nestjs/common';
 import { BoardService } from './board.service';
-import type { CreateBoardDto } from '@trello/dtos';
+import type { CreateBoardDto, UpdateBoardDto } from '@trello/dtos';
 import { JwtAuthGuard } from 'modules/auth/jwt-auth.guard';
-import { CurrentUser} from 'modules/auth/currentUser.decorator';
+import { CurrentUser } from 'modules/auth/currentUser.decorator';
 import type { JwtUser } from 'modules/auth/currentUser.decorator';
 
 @UseGuards(JwtAuthGuard)
@@ -18,5 +28,19 @@ export class BoardController {
   @Post()
   create(@CurrentUser() user: JwtUser, @Body() body: CreateBoardDto) {
     return this.boardService.create(user.userId, body.title);
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id') id: string,
+    @CurrentUser() user: JwtUser,
+    @Body() body: UpdateBoardDto,
+  ) {
+    return this.boardService.update(id, user.userId, body.title);
+  }
+
+  @Delete(':id')
+  async remove(@Param('id') id: string, @CurrentUser() user: JwtUser) {
+    return this.boardService.remove(id, user.userId);
   }
 }

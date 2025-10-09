@@ -51,7 +51,6 @@ const SignUpForm = () => {
   });
 
   const onSubmitForm = (values: FormSchemaTypeSignUp): void => {
-    console.log(values);
     payload({
       fullname: values.fullname,
       email: values.email,

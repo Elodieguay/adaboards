@@ -9,7 +9,7 @@
 
   --color-gray-800: hsl(265, 7%, 16%);
   --color-gray-800: oklch(27.43% 0.0117 307.99); 
-  --color-muted: oklch(100% 0 0 / 70%);    
+  --color-mutedgray: oklch(100% 0 0 / 70%);    
   --color-disabled: oklch(100% 0 0 / 50%); 
   --color-muted-bg: oklch(100% 0 0 / 20%); 
   --color-light:   oklch(100% 0 0);

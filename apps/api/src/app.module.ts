@@ -7,6 +7,7 @@ import mikroOrmConfig from '../mikro-orm.config';
 import { ConfigModule } from '@nestjs/config';
 import { UserModule } from './modules/user/user.module';
 import { BoardModule } from './modules/board/board.module';
+import { TaskModule } from './modules/task/task.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { BoardModule } from './modules/board/board.module';
     AuthModule,
     UserModule,
     BoardModule,
+    TaskModule,
   ],
   controllers: [AppController],
   providers: [AppService],

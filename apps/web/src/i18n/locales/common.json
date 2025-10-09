@@ -31,6 +31,14 @@
         "return": "Dataviz"
 
     },
+    "BoardCard":{
+        "edited": "Edited "
+    },
+    "BoardCardId" :{
+        "todo":"To Do",
+        "doing":"Doing",
+        "done":"Done"
+    },
     "Footer" : {
         "rights": "© 2025 AdaBoards"
     },
